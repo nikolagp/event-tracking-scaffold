@@ -56,7 +56,7 @@ export async function computeSegmentUserIds(key: SegmentKey): Promise<string[]> 
     case "new_users": {
       // First event within the last 7 days
       const { rows } = await db.query(
-        `select user_id
+        `select id as user_id
          from users
          where first_seen_at >= now() - interval '7 days'`
       );

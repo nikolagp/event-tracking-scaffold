@@ -5,9 +5,10 @@ import { recomputeSegment, SEGMENT_KEYS, SegmentKey } from "@/lib/segments";
 // e.g. curl -X POST /api/segments/compute/active_7d
 export async function POST(
   _req: NextRequest,
-  { params }: { params: { key: string } }
+  { params }: { params: Promise<{ key: string }> }
 ) {
-  const key = params.key as SegmentKey;
+  const { key: key_ } = await params;
+  const key = key_ as SegmentKey;
 
   if (!SEGMENT_KEYS.includes(key)) {
     return NextResponse.json(

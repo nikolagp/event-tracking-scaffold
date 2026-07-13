@@ -64,15 +64,15 @@ export default function UserPage() {
         <h1 className="text-xl font-semibold">{user.external_id}</h1>
         <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-500">
           {user.source && (
-            <span>Source: <span className="text-gray-900">{user.source}</span></span>
+            <span>Source: <span className="text-gray-100">{user.source}</span></span>
           )}
           <span>
             First seen:{" "}
-            <span className="text-gray-900">{new Date(user.first_seen_at).toLocaleDateString()}</span>
+            <span className="text-gray-100">{new Date(user.first_seen_at).toLocaleDateString()}</span>
           </span>
           <span>
             Last seen:{" "}
-            <span className="text-gray-900">{new Date(user.last_seen_at).toLocaleDateString()}</span>
+            <span className="text-gray-100">{new Date(user.last_seen_at).toLocaleDateString()}</span>
           </span>
         </div>
         {segments.length > 0 && (
@@ -80,7 +80,7 @@ export default function UserPage() {
             {segments.map((s) => (
               <span
                 key={s.key}
-                className="text-xs px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700"
+                className="text-xs px-2.5 py-0.5 rounded-full bg-gray-800 text-gray-200 dark:bg-gray-700"
               >
                 {s.name}
               </span>
