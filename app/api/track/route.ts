@@ -6,7 +6,7 @@ const TrackSchema = z.object({
   external_id: z.string().min(1).max(255),
   event_name: z.string().min(1).max(255),
   event_type: z.enum(["pageview", "click", "custom", "conversion"]).default("custom"),
-  properties: z.record(z.unknown()).default({}),
+  properties: z.record(z.string(), z.unknown()).default({}),
   session_id: z.string().uuid().optional(),
   source: z.string().max(255).optional(),
   occurred_at: z.string().datetime().optional(),
