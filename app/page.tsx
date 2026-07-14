@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import EventsChart from "./components/EventsChart";
 
 interface Segment {
   key: string;
@@ -45,6 +46,11 @@ export default function DashboardPage() {
       <p className="text-sm text-gray-500 mb-8">
         Segment counts are cached — hit Recompute to refresh.
       </p>
+
+      <div className="mb-10">
+        <h2 className="text-sm font-medium mb-4">Events — last 7 days</h2>
+        <EventsChart />
+      </div>
 
       {loading ? (
         <p className="text-sm text-gray-400">Loading segments…</p>
